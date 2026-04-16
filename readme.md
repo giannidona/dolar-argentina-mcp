@@ -2,11 +2,48 @@
 
 > Real-time Argentine dollar exchange rates for Claude — blue, oficial, MEP, CCL, cripto and more.
 
+[![npm version](https://img.shields.io/npm/v/dolar-argentina-mcp)](https://www.npmjs.com/package/dolar-argentina-mcp)
+[![license](https://img.shields.io/npm/l/dolar-argentina-mcp)](LICENSE)
+
 ---
 
 ## ¿Qué es esto?
 
 Un servidor [MCP (Model Context Protocol)](https://modelcontextprotocol.io) que le da a Claude acceso en tiempo real a los tipos de cambio del dólar en Argentina. Una vez instalado, Claude puede consultar precios actualizados automáticamente cuando trabajás con presupuestos, tablas comparativas, conversiones y cualquier análisis que involucre divisas.
+
+---
+
+## Instalación
+
+### Requisitos
+
+- [Node.js](https://nodejs.org) v18 o superior
+- [Claude Desktop](https://claude.ai/download)
+
+### 1. Abrí el config de Claude
+
+**Claude Desktop → Settings → Developer → Edit Config**
+
+### 2. Pegá esto en el archivo
+
+```json
+{
+  "mcpServers": {
+    "dolar-argentina": {
+      "command": "npx",
+      "args": ["-y", "dolar-argentina-mcp"]
+    }
+  }
+}
+```
+
+> Si ya tenés otros MCPs configurados, agregá solo el bloque `"dolar-argentina"` dentro de `"mcpServers"`.
+
+### 3. Reiniciá Claude Desktop
+
+Cerrá completamente (Cmd+Q en Mac / Alt+F4 en Windows) y volvé a abrir. El servidor debería aparecer activo en Settings → Developer.
+
+Eso es todo. No hace falta clonar el repo ni instalar nada manualmente — `npx` se encarga de bajarlo y mantenerlo actualizado.
 
 ---
 
@@ -34,55 +71,15 @@ Un servidor [MCP (Model Context Protocol)](https://modelcontextprotocol.io) que 
 
 ---
 
-## Instalación
-
-### Requisitos
-
-- [Node.js](https://nodejs.org) v18 o superior
-- [Claude Desktop](https://claude.ai/download)
-
-### 1. Cloná el repo
-
-```bash
-git clone https://github.com/tuusuario/dolar-argentina-mcp.git
-cd dolar-argentina-mcp
-npm install
-```
-
-### 2. Agregá la configuración a Claude
-
-Abrí Claude Desktop → **Settings → Developer → Edit Config** y pegá esto:
-
-```json
-{
-  "mcpServers": {
-    "dolar-argentina": {
-      "command": "node",
-      "args": ["/ruta/absoluta/al/repo/dolar-argentina-mcp/index.js"]
-    }
-  }
-}
-```
-
-> ⚠️ Reemplazá `/ruta/absoluta/al/repo/` con la ruta real en tu máquina.
-
-### 3. Reiniciá Claude Desktop
-
-Cerrá completamente (Cmd+Q en Mac) y volvé a abrir. El servidor debería aparecer activo en Settings → Developer.
-
----
-
 ## Uso recomendado
 
-Para sacarle el máximo provecho, agregá esto en **Claude → Settings → Profile → Personal preferences**:
+Para que Claude consulte los precios automáticamente sin que tengas que pedirlo cada vez, agregá esto en **Claude → Settings → Profile → Personal preferences**:
 
 ```
 Cuando trabajés con presupuestos, precios o tablas comparativas en pesos y dólares,
 consultá siempre el MCP dolar-argentina para usar los valores actualizados del día
 (blue, oficial, MEP, etc.) sin que yo tenga que pedirlo explícitamente.
 ```
-
-Con eso configurado, Claude va a consultar los precios automáticamente cada vez que lo necesite.
 
 ---
 
@@ -99,17 +96,16 @@ Una vez instalado, podés pedirle a Claude cosas como:
 
 ## Fuente de datos
 
-Los precios se obtienen de [bluelytics.com.ar](https://bluelytics.com.ar) / [dolarapi.com](https://dolarapi.com), actualizados en tiempo real.
+Los precios se obtienen de [dolarapi.com](https://dolarapi.com), actualizados en tiempo real.
 
 ---
 
 ## Contribuciones
 
-¡PRs y feedback bienvenidos! Si encontrás algún bug o querés sugerir una nueva feature, abrí un issue.
+¡PRs y feedback bienvenidos! Si encontrás algún bug o querés sugerir una nueva feature, abrí un [issue](https://github.com/giannidona/dolar-argentina-mcp/issues).
 
 ---
 
 ## Licencia
 
 MIT
-# dolar-argentina-mcp
