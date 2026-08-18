@@ -55,6 +55,13 @@ function monto(valor, formato = pesos) {
   return typeof valor === "number" ? formato.format(valor) : "s/d";
 }
 
+/** El punto medio entre compra y venta, que es como se suele citar "el precio". */
+function promedio(compra, venta) {
+  return typeof compra === "number" && typeof venta === "number"
+    ? (compra + venta) / 2
+    : null;
+}
+
 function fecha(iso) {
   const d = new Date(iso ?? "");
   return Number.isNaN(d.getTime())
@@ -90,7 +97,7 @@ server.tool(
       const data = await pedir();
       const filas = data.map(
         (c) =>
-          `${c.nombre}: compra ${monto(c.compra)} · venta ${monto(c.venta)}`,
+          `${c.nombre}: compra ${monto(c.compra)} · venta ${monto(c.venta)} · promedio ${monto(promedio(c.compra, c.venta))}`,
       );
       return texto(
         `Cotizaciones del dólar en Argentina\n\n${filas.join("\n")}\n\nActualizado: ${fecha(data[0]?.fechaActualizacion)}`,
@@ -109,7 +116,7 @@ server.tool(
     try {
       const d = await pedir("/blue");
       return texto(
-        `Dólar Blue — Compra: ${monto(d.compra)} | Venta: ${monto(d.venta)} | Actualizado: ${fecha(d.fechaActualizacion)}`,
+        `Dólar Blue — Compra: ${monto(d.compra)} | Venta: ${monto(d.venta)} | Promedio: ${monto(promedio(d.compra, d.venta))} | Actualizado: ${fecha(d.fechaActualizacion)}`,
       );
     } catch (e) {
       return falla(e);
@@ -125,7 +132,7 @@ server.tool(
     try {
       const d = await pedir("/oficial");
       return texto(
-        `Dólar Oficial — Compra: ${monto(d.compra)} | Venta: ${monto(d.venta)} | Actualizado: ${fecha(d.fechaActualizacion)}`,
+        `Dólar Oficial — Compra: ${monto(d.compra)} | Venta: ${monto(d.venta)} | Promedio: ${monto(promedio(d.compra, d.venta))} | Actualizado: ${fecha(d.fechaActualizacion)}`,
       );
     } catch (e) {
       return falla(e);

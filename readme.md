@@ -52,8 +52,8 @@ Eso es todo. No hace falta clonar el repo ni instalar nada manualmente — `npx`
 | Tool                | Descripción                                                                     |
 | ------------------- | ------------------------------------------------------------------------------- |
 | `get_dolar_prices`  | Todos los tipos de cambio (oficial, blue, MEP, CCL, mayorista, cripto, tarjeta) |
-| `get_dolar_blue`    | Precio actual del dólar blue (compra / venta)                                   |
-| `get_dolar_oficial` | Precio actual del dólar oficial (compra / venta)                                |
+| `get_dolar_blue`    | Precio actual del dólar blue (compra / venta / promedio)                        |
+| `get_dolar_oficial` | Precio actual del dólar oficial (compra / venta / promedio)                     |
 | `convert_currency`  | Convierte un monto entre ARS y USD a la cotización del momento                  |
 
 `convert_currency` toma tres parámetros: `amount` (número positivo), `from`
@@ -65,16 +65,19 @@ de la cotización: compra si vendés dólares, venta si los comprás.
 ```
 Cotizaciones del dólar en Argentina
 
-Oficial: compra $ 1.465,00 · venta $ 1.515,00
-Blue: compra $ 1.535,00 · venta $ 1.555,00
-Bolsa: compra $ 1.514,20 · venta $ 1.521,00
-Contado con liquidación: compra $ 1.574,50 · venta $ 1.575,50
-Mayorista: compra $ 1.486,00 · venta $ 1.495,00
-Cripto: compra $ 1.578,61 · venta $ 1.582,73
-Tarjeta: compra $ 1.904,50 · venta $ 1.969,50
+Oficial: compra $ 1.465,00 · venta $ 1.515,00 · promedio $ 1.490,00
+Blue: compra $ 1.535,00 · venta $ 1.555,00 · promedio $ 1.545,00
+Bolsa: compra $ 1.514,20 · venta $ 1.521,00 · promedio $ 1.517,60
+Contado con liquidación: compra $ 1.574,50 · venta $ 1.575,50 · promedio $ 1.575,00
+Mayorista: compra $ 1.486,00 · venta $ 1.495,00 · promedio $ 1.490,50
+Cripto: compra $ 1.578,61 · venta $ 1.582,73 · promedio $ 1.580,67
+Tarjeta: compra $ 1.904,50 · venta $ 1.969,50 · promedio $ 1.937,00
 
 Actualizado: 18/8/26, 3:00 p. m.
 ```
+
+El promedio es el punto medio entre compra y venta, que es como se suele citar
+"el precio" de cada dólar.
 
 **Ejemplo de `convert_currency`:**
 
