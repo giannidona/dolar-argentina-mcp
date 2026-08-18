@@ -1,9 +1,16 @@
 {
   "name": "dolar-argentina-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for Claude — real-time Argentine dollar exchange rates (blue, oficial, MEP, CCL, cripto and more)",
   "main": "index.js",
   "type": "module",
+  "bin": {
+    "dolar-argentina-mcp": "index.js"
+  },
+  "files": [
+    "index.js",
+    "readme.md"
+  ],
   "scripts": {
     "start": "node index.js"
   },
@@ -24,6 +31,10 @@
   "license": "MIT",
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
   },
   "repository": {
     "type": "git",

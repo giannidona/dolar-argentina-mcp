@@ -54,19 +54,33 @@ Eso es todo. No hace falta clonar el repo ni instalar nada manualmente — `npx`
 | `get_dolar_prices`  | Todos los tipos de cambio (oficial, blue, MEP, CCL, mayorista, cripto, tarjeta) |
 | `get_dolar_blue`    | Precio actual del dólar blue (compra / venta)                                   |
 | `get_dolar_oficial` | Precio actual del dólar oficial (compra / venta)                                |
+| `convert_currency`  | Convierte un monto entre ARS y USD a la cotización del momento                  |
 
-**Ejemplo de respuesta:**
+`convert_currency` toma tres parámetros: `amount` (número positivo), `from`
+(`ARS` o `USD`) y `casa` (opcional, `blue` por defecto). Usa el lado correcto
+de la cotización: compra si vendés dólares, venta si los comprás.
 
-```json
-[
-  { "nombre": "Oficial", "compra": 1335, "venta": 1385 },
-  { "nombre": "Blue", "compra": 1390, "venta": 1410 },
-  { "nombre": "Bolsa", "compra": 1393.5, "venta": 1399.1 },
-  { "nombre": "Contado con liquidación", "compra": 1447.5, "venta": 1449.3 },
-  { "nombre": "Mayorista", "compra": 1350, "venta": 1359 },
-  { "nombre": "Cripto", "compra": 1457.9, "venta": 1458 },
-  { "nombre": "Tarjeta", "compra": 1735.5, "venta": 1800.5 }
-]
+**Ejemplo de respuesta de `get_dolar_prices`:**
+
+```
+Cotizaciones del dólar en Argentina
+
+Oficial: compra $ 1.465,00 · venta $ 1.515,00
+Blue: compra $ 1.535,00 · venta $ 1.555,00
+Bolsa: compra $ 1.514,20 · venta $ 1.521,00
+Contado con liquidación: compra $ 1.574,50 · venta $ 1.575,50
+Mayorista: compra $ 1.486,00 · venta $ 1.495,00
+Cripto: compra $ 1.578,61 · venta $ 1.582,73
+Tarjeta: compra $ 1.904,50 · venta $ 1.969,50
+
+Actualizado: 18/8/26, 3:00 p. m.
+```
+
+**Ejemplo de `convert_currency`:**
+
+```
+US$ 100,00 = $ 153.500,00
+Cotización usada: Blue (compra $ 1.535,00) · 18/8/26, 5:56 p. m.
 ```
 
 ---
